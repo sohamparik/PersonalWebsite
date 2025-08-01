@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Engineer Resume</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            font-size: 14px;
+        }
+        
+        .resume-container {
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 0.5in;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 20px;
+        }
+        
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .title {
+            font-size: 18px;
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e50;
+            border-bottom: 1px solid #3498db;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .summary {
+            text-align: justify;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .highlights {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .highlights li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+        
+        .highlights li::before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-size: 10px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .skill-category h4 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill-tag {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .experience-item {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 15px;
+        }
+        
+        .company {
+            color: #3498db;
+            font-weight: 500;
+        }
+        
+        .job-meta {
+            text-align: right;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .job-description {
+            margin-bottom: 8px;
+            font-style: italic;
+            color: #555;
+        }
+        
+        .achievements {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .achievements li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+        
+        .achievements li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .tech-tags {
+            margin-top: 8px;
+        }
+        
+        .tech-tag {
+            background: #3498db;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            margin-right: 5px;
+            margin-bottom: 3px;
+            display: inline-block;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .project-item {
+            border-left: 3px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        .project-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .project-description {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .cert-item {
+            border: 1px solid #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .cert-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+        
+        .cert-issuer {
+            color: #3498db;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+        
+        .cert-date {
+            color: #666;
+            font-size: 11px;
+        }
+        
+        @media print {
+            body {
+                font-size: 12px;
+            }
+            .resume-container {
+                box-shadow: none;
+                padding: 0.3in;
+            }
+            .section {
+                margin-bottom: 20px;
+            }
+        }
+        
+        @page {
+            margin: 0.5in;
+            size: letter;
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="name">Your Name</h1>
+            <h2 class="title">DevOps Engineer</h2>
+            <div class="contact-info">
+                <div class="contact-item">📧 your.email@example.com</div>
+                <div class="contact-item">📱 +1 (555) 123-4567</div>
+                <div class="contact-item">📍 City, Country</div>
+                <div class="contact-item">💼 linkedin.com/in/yourprofile</div>
+                <div class="contact-item">🔗 github.com/yourusername</div>
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div class="section">
+            <h3 class="section-title">Professional Summary</h3>
+            <p class="summary">
+                Passionate DevOps Engineer with 5+ years of experience in cloud infrastructure, CI/CD pipelines, and automation. 
+                Specialized in AWS, Kubernetes, and Infrastructure as Code. Committed to improving development workflows and system reliability.
+            </p>
+            <ul class="highlights">
+                <li>5+ years in DevOps and Cloud Infrastructure</li>
+                <li>Expert in AWS, Azure, and GCP platforms</li>
+                <li>Kubernetes and Docker containerization specialist</li>
+                <li>Infrastructure as Code (Terraform, CloudFormation)</li>
+                <li>CI/CD pipeline design and implementation</li>
+            </ul>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="section">
+            <h3 class="section-title">Technical Skills</h3>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Cloud Platforms</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Azure</span>
+                        <span class="skill-tag">Google Cloud</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>DevOps Tools</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                        <span class="skill-tag">Jenkins</span>
+                        <span class="skill-tag">GitLab CI</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Infrastructure</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag">Terraform</span>
+                        <span class="skill-tag">Ansible</span>
+                        <span class="skill-tag">Helm</span>
+                        <span class="skill-tag">Prometheus</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Programming</h4>
+                    <div class="skill-list">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Bash</span>
+                        <span class="skill-tag">Go</span>
+                        <span class="skill-tag">YAML</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Experience -->
+        <div class="section">
+            <h3 class="section-title">Professional Experience</h3>
+            
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Senior DevOps Engineer</div>
+                        <div class="company">Tech Corp</div>
+                    </div>
+                    <div class="job-meta">
+                        <div>2022 - Present</div>
+                        <div>Remote</div>
+                    </div>
+                </div>
+                <p class="job-description">Leading cloud infrastructure initiatives and automation projects</p>
+                <ul class="achievements">
+                    <li>Reduced deployment time by 70% through CI/CD optimization</li>
+                    <li>Managed Kubernetes clusters serving 1M+ daily users</li>
+                    <li>Implemented Infrastructure as Code reducing manual errors by 90%</li>
+                    <li>Led migration of 50+ microservices to cloud-native architecture</li>
+                </ul>
+                <div class="tech-tags">
+                    <span class="tech-tag">AWS</span>
+                    <span class="tech-tag">Kubernetes</span>
+                    <span class="tech-tag">Terraform</span>
+                    <span class="tech-tag">Jenkins</span>
+                    <span class="tech-tag">Python</span>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">DevOps Engineer</div>
+                        <div class="company">StartupXYZ</div>
+                    </div>
+                    <div class="job-meta">
+                        <div>2020 - 2022</div>
+                        <div>San Francisco, CA</div>
+                    </div>
+                </div>
+                <p class="job-description">Built and maintained CI/CD pipelines and cloud infrastructure</p>
+                <ul class="achievements">
+                    <li>Designed and implemented automated deployment pipelines</li>
+                    <li>Reduced infrastructure costs by 40% through optimization</li>
+                    <li>Established monitoring and alerting systems</li>
+                    <li>Mentored junior developers on DevOps best practices</li>
+                </ul>
+                <div class="tech-tags">
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">GitLab CI</span>
+                    <span class="tech-tag">AWS</span>
+                    <span class="tech-tag">Ansible</span>
+                    <span class="tech-tag">Grafana</span>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Systems Administrator</div>
+                        <div class="company">Enterprise Solutions</div>
+                    </div>
+                    <div class="job-meta">
+                        <div>2019 - 2020</div>
+                        <div>New York, NY</div>
+                    </div>
+                </div>
+                <p class="job-description">Managed on-premise and cloud infrastructure</p>
+                <ul class="achievements">
+                    <li>Maintained 99.9% uptime for critical systems</li>
+                    <li>Automated routine tasks reducing manual work by 60%</li>
+                    <li>Implemented backup and disaster recovery procedures</li>
+                    <li>Collaborated with development teams on deployment strategies</li>
+                </ul>
+                <div class="tech-tags">
+                    <span class="tech-tag">Linux</span>
+                    <span class="tech-tag">VMware</span>
+                    <span class="tech-tag">PowerShell</span>
+                    <span class="tech-tag">Nagios</span>
+                    <span class="tech-tag">MySQL</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Projects -->
+        <div class="section">
+            <h3 class="section-title">Key Projects</h3>
+            <div class="projects-grid">
+                <div class="project-item">
+                    <h4 class="project-title">Multi-Cloud Kubernetes Platform</h4>
+                    <p class="project-description">
+                        Designed and implemented a multi-cloud Kubernetes platform supporting AWS, Azure, and GCP with automated failover and load balancing.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Kubernetes</span>
+                        <span class="tech-tag">Terraform</span>
+                        <span class="tech-tag">Helm</span>
+                        <span class="tech-tag">Istio</span>
+                        <span class="tech-tag">ArgoCD</span>
+                    </div>
+                </div>
+                
+                <div class="project-item">
+                    <h4 class="project-title">CI/CD Pipeline Automation</h4>
+                    <p class="project-description">
+                        Built comprehensive CI/CD pipelines with automated testing, security scanning, and deployment across multiple environments.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Jenkins</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">SonarQube</span>
+                        <span class="tech-tag">Trivy</span>
+                        <span class="tech-tag">Slack</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="section">
+            <h3 class="section-title">Certifications</h3>
+            <div class="certifications-grid">
+                <div class="cert-item">
+                    <div class="cert-name">AWS Certified DevOps Engineer - Professional</div>
+                    <div class="cert-issuer">Amazon Web Services</div>
+                    <div class="cert-date">2023</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">Certified Kubernetes Administrator (CKA)</div>
+                    <div class="cert-issuer">Cloud Native Computing Foundation</div>
+                    <div class="cert-date">2022</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">HashiCorp Certified: Terraform Associate</div>
+                    <div class="cert-issuer">HashiCorp</div>
+                    <div class="cert-date">2022</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">Azure DevOps Engineer Expert</div>
+                    <div class="cert-issuer">Microsoft</div>
+                    <div class="cert-date">2021</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to generate PDF
+        function generatePDF() {
+            window.print();
+        }
+        
+        // Auto-generate PDF on load (optional)
+        // window.onload = function() {
+        //     setTimeout(generatePDF, 1000);
+        // };
+    </script>
+</body>
+</html>
